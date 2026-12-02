@@ -3597,9 +3597,9 @@ type CustomerNeed implements Node {
   originalIssue: Issue
 
   """
-  The URL of the source attachment linked to this need, if any. Returns the URL
-  from either the issue attachment or project attachment. Null if the need has
-  no attached source.
+  The URL of the source attachment linked to this need, if any. Prefers the
+  request-owned source, otherwise returns the issue or project attachment URL.
+  Null if the need has no attached source.
   """
   url: String
 
@@ -41314,17 +41314,17 @@ type Subscription {
   """Triggered when an agent activity is archived"""
   agentActivityArchived: AgentActivity!
 
-  """Triggered when a project label is created"""
-  projectLabelCreated: ProjectLabel!
-
-  """Triggered when a project label is updated"""
-  projectLabelUpdated: ProjectLabel!
-
-  """Triggered when a project label is deleted"""
-  projectLabelDeleted: ProjectLabel!
-
   """Triggered when an user settings is updated"""
   userSettingsUpdated: UserSettings!
+
+  """Triggered when a favorite is created"""
+  favoriteCreated: Favorite!
+
+  """Triggered when a favorite is updated"""
+  favoriteUpdated: Favorite!
+
+  """Triggered when a favorite is deleted"""
+  favoriteDeleted: Favorite!
 
   """Triggered when a project update is created"""
   projectUpdateCreated: ProjectUpdate!
@@ -41362,12 +41362,6 @@ type Subscription {
   """Triggered when a notification is deleted"""
   notificationDeleted: Notification!
 
-  """Triggered when a document content is created"""
-  documentContentCreated: DocumentContent!
-
-  """Triggered when a document content is updated"""
-  documentContentUpdated: DocumentContent!
-
   """Triggered when a team membership is created"""
   teamMembershipCreated: TeamMembership!
 
@@ -41386,6 +41380,15 @@ type Subscription {
   """Triggered when an issue label is deleted"""
   issueLabelDeleted: IssueLabel!
 
+  """Triggered when a project label is created"""
+  projectLabelCreated: ProjectLabel!
+
+  """Triggered when a project label is updated"""
+  projectLabelUpdated: ProjectLabel!
+
+  """Triggered when a project label is deleted"""
+  projectLabelDeleted: ProjectLabel!
+
   """Triggered when a team is created"""
   teamCreated: Team!
 
@@ -41395,35 +41398,11 @@ type Subscription {
   """Triggered when a team is deleted"""
   teamDeleted: Team!
 
-  """Triggered when a favorite is created"""
-  favoriteCreated: Favorite!
+  """Triggered when a document content is created"""
+  documentContentCreated: DocumentContent!
 
-  """Triggered when a favorite is updated"""
-  favoriteUpdated: Favorite!
-
-  """Triggered when a favorite is deleted"""
-  favoriteDeleted: Favorite!
-
-  """Triggered when a roadmap is created"""
-  roadmapCreated: Roadmap!
-
-  """Triggered when a roadmap is updated"""
-  roadmapUpdated: Roadmap!
-
-  """Triggered when a roadmap is deleted"""
-  roadmapDeleted: Roadmap!
-
-  """Triggered when a project is created"""
-  projectCreated: Project!
-
-  """Triggered when a project is updated"""
-  projectUpdated: Project!
-
-  """Triggered when a project is archived"""
-  projectArchived: Project!
-
-  """Triggered when a project is unarchived"""
-  projectUnarchived: Project!
+  """Triggered when a document content is updated"""
+  documentContentUpdated: DocumentContent!
 
   """Triggered when a cycle is created"""
   cycleCreated: Cycle!
@@ -41445,6 +41424,15 @@ type Subscription {
 
   """Triggered when a document is unarchived"""
   documentUnarchived: Document!
+
+  """Triggered when a roadmap is created"""
+  roadmapCreated: Roadmap!
+
+  """Triggered when a roadmap is updated"""
+  roadmapUpdated: Roadmap!
+
+  """Triggered when a roadmap is deleted"""
+  roadmapDeleted: Roadmap!
 
   """Triggered when an initiative is created"""
   initiativeCreated: Initiative!
@@ -41502,6 +41490,18 @@ type Subscription {
 
   """Triggered when an user is updated"""
   userUpdated: User!
+
+  """Triggered when a project is created"""
+  projectCreated: Project!
+
+  """Triggered when a project is updated"""
+  projectUpdated: Project!
+
+  """Triggered when a project is archived"""
+  projectArchived: Project!
+
+  """Triggered when a project is unarchived"""
+  projectUnarchived: Project!
 
   """Triggered when an agent session is created"""
   agentSessionCreated: AgentSession!
