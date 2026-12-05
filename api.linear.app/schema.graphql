@@ -23251,9 +23251,7 @@ type Mutation {
   ): TeamResourceSectionPayload!
 
   """
-  Deletes a team resource section. Pins in the section become floating (section
-  cleared). When the workspace uses the redesigned home page, its pins that are
-  not cards are removed instead.
+  Deletes a team resource section. Its pins that are not cards are removed from the team home, and its cards stay.
   """
   teamResourceSectionDelete(
     """The section id."""
@@ -23758,9 +23756,7 @@ type Mutation {
   ): WorkspaceResourceSectionPayload!
 
   """
-  Deletes a workspace home section. Pins in the section become ungrouped. When
-  the workspace uses the redesigned home page, its pins that are not cards are
-  removed instead.
+  Deletes a workspace home section. Its pins that are not cards are removed from the workspace home, and its cards stay.
   """
   workspaceResourceSectionDelete(
     """The section id."""
@@ -41693,20 +41689,23 @@ type Subscription {
   """Triggered when a project label is deleted"""
   projectLabelDeleted: ProjectLabel!
 
-  """Triggered when a team is created"""
-  teamCreated: Team!
+  """Triggered when a roadmap is created"""
+  roadmapCreated: Roadmap!
 
-  """Triggered when a team is updated"""
-  teamUpdated: Team!
+  """Triggered when a roadmap is updated"""
+  roadmapUpdated: Roadmap!
 
-  """Triggered when a team is deleted"""
-  teamDeleted: Team!
+  """Triggered when a roadmap is deleted"""
+  roadmapDeleted: Roadmap!
 
-  """Triggered when a document content is created"""
-  documentContentCreated: DocumentContent!
+  """Triggered when an initiative is created"""
+  initiativeCreated: Initiative!
 
-  """Triggered when a document content is updated"""
-  documentContentUpdated: DocumentContent!
+  """Triggered when an initiative is updated"""
+  initiativeUpdated: Initiative!
+
+  """Triggered when an initiative is deleted"""
+  initiativeDeleted: Initiative!
 
   """Triggered when a cycle is created"""
   cycleCreated: Cycle!
@@ -41729,23 +41728,20 @@ type Subscription {
   """Triggered when a document is unarchived"""
   documentUnarchived: Document!
 
-  """Triggered when a roadmap is created"""
-  roadmapCreated: Roadmap!
+  """Triggered when a document content is created"""
+  documentContentCreated: DocumentContent!
 
-  """Triggered when a roadmap is updated"""
-  roadmapUpdated: Roadmap!
+  """Triggered when a document content is updated"""
+  documentContentUpdated: DocumentContent!
 
-  """Triggered when a roadmap is deleted"""
-  roadmapDeleted: Roadmap!
+  """Triggered when a team is created"""
+  teamCreated: Team!
 
-  """Triggered when an initiative is created"""
-  initiativeCreated: Initiative!
+  """Triggered when a team is updated"""
+  teamUpdated: Team!
 
-  """Triggered when an initiative is updated"""
-  initiativeUpdated: Initiative!
-
-  """Triggered when an initiative is deleted"""
-  initiativeDeleted: Initiative!
+  """Triggered when a team is deleted"""
+  teamDeleted: Team!
 
   """Triggered when a draft is created"""
   draftCreated: Draft!
@@ -43609,8 +43605,7 @@ input TeamPinnedResourceCreateInput {
 
   """
   Optional section on that team home to place the pin under. Without one, a pin
-  that is not a card goes in the team home's top section when the workspace uses
-  the redesigned home page.
+  that is not a card goes in the team home's top section.
   """
   sectionId: String
 
@@ -43643,9 +43638,8 @@ type TeamPinnedResourcePayload {
 """Input for updating a pinned resource row."""
 input TeamPinnedResourceUpdateInput {
   """
-  Move the pin to this section, or null to leave the pin without a section. With
-  the redesigned home page, a pin that is not a card and has no section goes in
-  the team home's top section.
+  Move the pin to this section, or null to leave the pin without a section. A
+  pin that is not a card and has no section goes in the team home's top section.
   """
   sectionId: String
 
@@ -46291,6 +46285,7 @@ enum UserFlagType {
   workspaceSetupCompletedHidden
   pinnedDocumentsEmptyStateDismissed
   homeCardsEmptyStateDismissed
+  privateDocumentMentionToastDismissed
   all
 }
 
@@ -49388,8 +49383,7 @@ input WorkspacePinnedResourceCreateInput {
 
   """
   Optional section on the workspace home to place the pin under. Without one, a
-  pin that is not a card goes in the top section when the workspace uses the
-  redesigned home page.
+  pin that is not a card goes in the top section.
   """
   sectionId: String
 
@@ -49422,9 +49416,8 @@ type WorkspacePinnedResourcePayload {
 """Input for updating a workspace home pin."""
 input WorkspacePinnedResourceUpdateInput {
   """
-  Move the pin to this section, or null to leave it without a section. With the
-  redesigned home page, a pin that is not a card and has no section goes in the
-  workspace home's top section.
+  Move the pin to this section, or null to leave it without a section. A pin
+  that is not a card and has no section goes in the workspace home's top section.
   """
   sectionId: String
 
