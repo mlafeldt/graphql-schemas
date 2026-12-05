@@ -4604,6 +4604,79 @@
         "possibleTypes": null
       },
       {
+        "kind": "OBJECT",
+        "name": "ArchivedEvent",
+        "description": "Represents an 'archived' event on a given pull request.",
+        "fields": [
+          {
+            "name": "actor",
+            "description": "Identifies the actor who performed the event.",
+            "args": [],
+            "type": {
+              "kind": "INTERFACE",
+              "name": "Actor",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Identifies the date and time when the object was created.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "DateTime",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "id",
+            "description": "The Node ID of the ArchivedEvent object",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "ID",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pullRequest",
+            "description": "PullRequest referenced by event.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "PullRequest",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [
+          {
+            "kind": "INTERFACE",
+            "name": "Node",
+            "ofType": null
+          }
+        ],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
         "kind": "INTERFACE",
         "name": "Assignable",
         "description": "An object that can have users assigned to it.",
@@ -20137,6 +20210,18 @@
         "description": "A validated source reported as contributing to a Copilot code review comment.",
         "fields": [
           {
+            "name": "contributorId",
+            "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "kind",
             "description": "The kind of contributing source.",
             "args": [],
@@ -20179,6 +20264,30 @@
             },
             "isDeprecated": false,
             "deprecationReason": null
+          },
+          {
+            "name": "pluginName",
+            "description": "The display name of the plugin that supplied the custom agent, if known.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "scope",
+            "description": "Where the custom agent comes from, if known.",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "CopilotCodeReviewSourceScope",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
           }
         ],
         "inputFields": null,
@@ -20195,6 +20304,12 @@
         "interfaces": null,
         "enumValues": [
           {
+            "name": "CUSTOM_AGENT",
+            "description": "A custom agent.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "CUSTOM_INSTRUCTIONS",
             "description": "Custom instructions.",
             "isDeprecated": false,
@@ -20209,6 +20324,41 @@
           {
             "name": "SKILL",
             "description": "A skill.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "CopilotCodeReviewSourceScope",
+        "description": "Where a contributing custom agent comes from.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "ENTERPRISE",
+            "description": "An enterprise custom agent.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "ORGANIZATION",
+            "description": "An organization custom agent.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PLUGIN",
+            "description": "A custom agent supplied by a plugin.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "REPOSITORY",
+            "description": "A repository custom agent.",
             "isDeprecated": false,
             "deprecationReason": null
           }
@@ -76246,6 +76396,11 @@
           },
           {
             "kind": "OBJECT",
+            "name": "ArchivedEvent",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
             "name": "AssignedEvent",
             "ofType": null
           },
@@ -77587,6 +77742,11 @@
           {
             "kind": "OBJECT",
             "name": "Tree",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
+            "name": "UnarchivedEvent",
             "ofType": null
           },
           {
@@ -110799,6 +110959,22 @@
             "deprecationReason": null
           },
           {
+            "name": "isArchived",
+            "description": "Indicates whether the pull request is archived.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "isCrossRepository",
             "description": "The head and base repositories are different.",
             "args": [],
@@ -118028,6 +118204,11 @@
           },
           {
             "kind": "OBJECT",
+            "name": "ArchivedEvent",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
             "name": "AssignedEvent",
             "ofType": null
           },
@@ -118369,6 +118550,11 @@
           {
             "kind": "OBJECT",
             "name": "TransferredEvent",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
+            "name": "UnarchivedEvent",
             "ofType": null
           },
           {
@@ -165514,6 +165700,79 @@
       },
       {
         "kind": "OBJECT",
+        "name": "UnarchivedEvent",
+        "description": "Represents an 'unarchived' event on a given pull request.",
+        "fields": [
+          {
+            "name": "actor",
+            "description": "Identifies the actor who performed the event.",
+            "args": [],
+            "type": {
+              "kind": "INTERFACE",
+              "name": "Actor",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Identifies the date and time when the object was created.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "DateTime",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "id",
+            "description": "The Node ID of the UnarchivedEvent object",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "ID",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pullRequest",
+            "description": "PullRequest referenced by event.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "PullRequest",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [
+          {
+            "kind": "INTERFACE",
+            "name": "Node",
+            "ofType": null
+          }
+        ],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "UnassignedEvent",
         "description": "Represents an 'unassigned' event on any assignable object.",
         "fields": [
@@ -183562,6 +183821,11 @@
           },
           {
             "kind": "OBJECT",
+            "name": "ArchivedEvent",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
             "name": "AssignedEvent",
             "ofType": null
           },
@@ -184893,6 +185157,11 @@
           {
             "kind": "OBJECT",
             "name": "Tree",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
+            "name": "UnarchivedEvent",
             "ofType": null
           },
           {
