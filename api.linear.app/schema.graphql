@@ -15012,6 +15012,20 @@ input IssueCreateInput {
   createdAt: DateTime
 
   """
+  The time at which the issue will breach its SLA. Requires SLA access on the
+  workspace, an open issue status, and a time after slaStartedAt (or the current
+  time if slaStartedAt is omitted). Setting an SLA clears dueDate.
+  """
+  slaBreachesAt: DateTime
+
+  """
+  The time at which the issue’s SLA started. Requires slaBreachesAt to be set on
+  the same request, cannot be in the future, and must be before slaBreachesAt.
+  Defaults to the current time when slaBreachesAt is provided without slaStartedAt.
+  """
+  slaStartedAt: DateTime
+
+  """
   The UUID of an issue template to use. Linear applies its defaults and creates
   any sub-issues it defines, returning the root issue. Supplied values override
   the template’s defaults; labelIds are combined with its labels.
@@ -18467,6 +18481,23 @@ input IssueUpdateInput {
   normal issue lists.
   """
   trashed: Boolean
+
+  """
+  The time at which the issue will breach its SLA. Pass null to remove the SLA
+  (also clears slaStartedAt and risk thresholds, even on closed issues). Setting
+  a non-null time requires SLA access on the workspace, an open issue status,
+  and a time after the SLA start time. Setting an SLA clears dueDate.
+  """
+  slaBreachesAt: DateTime
+
+  """
+  The time at which the issue’s SLA started. Requires the issue to have an SLA
+  (either already set or provided via slaBreachesAt in the same update), cannot
+  be in the future, and must be before the SLA breach time. Omit when changing
+  slaBreachesAt to reset the start time to the current time, or pass null
+  together with slaBreachesAt: null to clear the SLA.
+  """
+  slaStartedAt: DateTime
 
   """
   The time until which to hide the issue from triage. Pass null to clear the
@@ -23239,42 +23270,6 @@ type Mutation {
     id: String!
   ): DeletePayload!
 
-  """Creates a titled section on a team home for grouping pinned resources."""
-  teamResourceSectionCreate(input: TeamResourceSectionCreateInput!): TeamResourceSectionPayload!
-
-  """Updates a team resource section."""
-  teamResourceSectionUpdate(
-    input: TeamResourceSectionUpdateInput!
-
-    """The section id."""
-    id: String!
-  ): TeamResourceSectionPayload!
-
-  """
-  Deletes a team resource section. Its pins that are not cards are removed from the team home, and its cards stay.
-  """
-  teamResourceSectionDelete(
-    """The section id."""
-    id: String!
-  ): DeletePayload!
-
-  """Pins an existing document or external link to a team home."""
-  teamPinnedResourceCreate(input: TeamPinnedResourceCreateInput!): TeamPinnedResourcePayload!
-
-  """Removes a pinned resource from a team home."""
-  teamPinnedResourceDelete(
-    """The team pinned resource id."""
-    id: String!
-  ): DeletePayload!
-
-  """Updates a pinned resource (section and/or order)."""
-  teamPinnedResourceUpdate(
-    input: TeamPinnedResourceUpdateInput!
-
-    """The team pinned resource id."""
-    id: String!
-  ): TeamPinnedResourcePayload!
-
   """
   Creates a team with workflow states, labels, and other initial resources. You
   become a member and, for private teams or plans that support team owners, an
@@ -23336,6 +23331,42 @@ type Mutation {
     """The identifier of the team, which cycles will be deleted."""
     id: String!
   ): TeamPayload!
+
+  """Creates a titled section on a team home for grouping pinned resources."""
+  teamResourceSectionCreate(input: TeamResourceSectionCreateInput!): TeamResourceSectionPayload!
+
+  """Updates a team resource section."""
+  teamResourceSectionUpdate(
+    input: TeamResourceSectionUpdateInput!
+
+    """The section id."""
+    id: String!
+  ): TeamResourceSectionPayload!
+
+  """
+  Deletes a team resource section. Its pins that are not cards are removed from the team home, and its cards stay.
+  """
+  teamResourceSectionDelete(
+    """The section id."""
+    id: String!
+  ): DeletePayload!
+
+  """Pins an existing document or external link to a team home."""
+  teamPinnedResourceCreate(input: TeamPinnedResourceCreateInput!): TeamPinnedResourcePayload!
+
+  """Removes a pinned resource from a team home."""
+  teamPinnedResourceDelete(
+    """The team pinned resource id."""
+    id: String!
+  ): DeletePayload!
+
+  """Updates a pinned resource (section and/or order)."""
+  teamPinnedResourceUpdate(
+    input: TeamPinnedResourceUpdateInput!
+
+    """The team pinned resource id."""
+    id: String!
+  ): TeamPinnedResourcePayload!
 
   """
   Create a template. Requires permission to manage templates in the workspace, team, or release pipeline that owns it.
@@ -37314,18 +37345,6 @@ type Query {
     id: String!
   ): TeamMembership!
 
-  """Returns the sections shown on a team home."""
-  teamResourceSections(
-    """The team whose team home sections to retrieve."""
-    teamId: String!
-  ): [TeamResourceSection!]!
-
-  """Returns the resources pinned on a team home."""
-  teamPinnedResources(
-    """The team whose pinned team home resources to retrieve."""
-    teamId: String!
-  ): [TeamPinnedResource!]!
-
   """
   All teams whose issues the user can access. This includes public teams and
   private teams the user is a member of. This may differ from
@@ -37434,6 +37453,18 @@ type Query {
     """The identifier of the team to retrieve."""
     id: String!
   ): Team!
+
+  """Returns the sections shown on a team home."""
+  teamResourceSections(
+    """The team whose team home sections to retrieve."""
+    teamId: String!
+  ): [TeamResourceSection!]!
+
+  """Returns the resources pinned on a team home."""
+  teamPinnedResources(
+    """The team whose pinned team home resources to retrieve."""
+    teamId: String!
+  ): [TeamPinnedResource!]!
 
   """
   All accessible workspace and team templates, including archived templates. Use
@@ -47846,6 +47877,12 @@ type ViewPreferencesValues {
   Whether to show the pull request risk level on review list items. Null if the preference is unset.
   """
   reviewFieldRisk: Boolean
+
+  """
+  Whether to show the Autopilot indicator on review list items. It does not turn
+  Autopilot on or off. Null if the preference is unset.
+  """
+  reviewFieldAutopilot: Boolean
 
   """Whether team reviews are shown in the reviews list."""
   showTeamReviews: Boolean
