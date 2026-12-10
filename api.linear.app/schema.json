@@ -7347,6 +7347,30 @@
             "deprecationReason": null
           },
           {
+            "name": "sharedWith",
+            "description": "The users the document is shared with and their roles. Editors come first, then commenters, then viewers, each in the order they were added. Sharing with a user gives them access on top of the document's general access. The owner of a personal document is its `personalUser` and is not listed.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "DocumentSharedUser",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "teamPinnedResources",
             "description": "References to team homes where the document is pinned.",
             "args": [],
@@ -23865,6 +23889,16 @@
             "defaultValue": null
           },
           {
+            "name": "sharedWith",
+            "description": "Filters that the users the document is shared with must satisfy, at any role. The owner of a personal document is not one of them.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UserCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
             "name": "isWorkspaceLevel",
             "description": "Conditions on whether the document is at the workspace level. Use `eq: true` for workspace documents and `eq: false` to leave them out.",
             "type": {
@@ -24640,6 +24674,16 @@
             "type": {
               "kind": "INPUT_OBJECT",
               "name": "NullableUserFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sharedWith",
+            "description": "Filters that the users the document is shared with must satisfy, at any role. The owner of a personal document is not one of them.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UserCollectionFilter",
               "ofType": null
             },
             "defaultValue": null
@@ -54766,6 +54810,49 @@
             "deprecationReason": null
           }
         ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "DocumentSharedUser",
+        "description": "A user a document is shared with, and their role on it.",
+        "fields": [
+          {
+            "name": "user",
+            "description": "The user the document is shared with.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "User",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "role",
+            "description": "What the user can do with the document.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "ENUM",
+                "name": "DocumentShareRole",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
         "possibleTypes": null
       },
       {
@@ -85561,6 +85648,30 @@
             "deprecationReason": null
           },
           {
+            "name": "sharedWith",
+            "description": "The users the document is shared with and their roles. Editors come first, then commenters, then viewers, each in the order they were added. Sharing with a user gives them access on top of the document's general access. The owner of a personal document is its `personalUser` and is not listed.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "DocumentSharedUser",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "teamPinnedResources",
             "description": "References to team homes where the document is pinned.",
             "args": [],
@@ -106441,7 +106552,7 @@
           },
           {
             "name": "releaseStageCreate",
-            "description": "Creates a new release stage in a pipeline. Non-started stages must use default names and colors and are unique by type; creating a canonical duplicate returns the existing stage. Started stages can optionally be frozen, but at least one non-frozen started stage must remain.",
+            "description": "Creates a new release stage in a pipeline. Continuous pipelines accept only the completed stage. Non-started stages must use default names and colors and are unique by type; creating a canonical duplicate returns the existing stage. Started stages can optionally be frozen, but at least one non-frozen started stage must remain.",
             "args": [
               {
                 "name": "input",
@@ -106548,7 +106659,7 @@
           },
           {
             "name": "releaseStageUnarchive",
-            "description": "Unarchives a release stage.",
+            "description": "Unarchives a release stage. Continuous pipelines accept only the completed stage.",
             "args": [
               {
                 "name": "id",
@@ -128045,7 +128156,7 @@
       {
         "kind": "INPUT_OBJECT",
         "name": "ReleaseStageCreateInput",
-        "description": "The stage name, display color, type, and position within a pipeline. Custom stages use the started type. Other types use the pipeline’s standard names and colors; only started stages can be frozen.",
+        "description": "The stage name, display color, type, and position within a pipeline. Custom stages use the started type. Other types use the pipeline’s standard names and colors; only started stages can be frozen. Continuous pipelines accept only the completed stage.",
         "fields": null,
         "inputFields": [
           {
