@@ -13231,7 +13231,7 @@
       {
         "kind": "OBJECT",
         "name": "CodeCoverageParameters",
-        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
         "fields": [
           {
             "name": "maxCoverageDrop",
@@ -13266,7 +13266,7 @@
       {
         "kind": "INPUT_OBJECT",
         "name": "CodeCoverageParametersInput",
-        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
         "fields": null,
         "inputFields": [
           {
@@ -13398,11 +13398,11 @@
       {
         "kind": "OBJECT",
         "name": "CodeQualityParameters",
-        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
         "fields": [
           {
             "name": "severity",
-            "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+            "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -13425,12 +13425,12 @@
       {
         "kind": "INPUT_OBJECT",
         "name": "CodeQualityParametersInput",
-        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
         "fields": null,
         "inputFields": [
           {
             "name": "severity",
-            "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+            "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
             "type": {
               "kind": "NON_NULL",
               "name": null,
@@ -13450,7 +13450,7 @@
       {
         "kind": "ENUM",
         "name": "CodeQualitySeverity",
-        "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+        "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
         "fields": null,
         "inputFields": null,
         "interfaces": null,
@@ -22638,7 +22638,7 @@
           },
           {
             "name": "statusId",
-            "description": "The Node ID of the planning status the issue starts in. It must be an open one listed in the owner's planningStatuses. If you don't have permission to set the status, it's ignored and the issue starts in Backlog. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+            "description": "The Node ID of the planning status the issue starts in. It must be an open one listed in the owner's planningStatuses. If you don't have permission to set the status, it's ignored and the issue starts in Backlog. Issue statuses are in public preview and subject to change.",
             "type": {
               "kind": "SCALAR",
               "name": "ID",
@@ -52427,7 +52427,7 @@
           },
           {
             "name": "status",
-            "description": "The status of this issue, or null when it has none or issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+            "description": "The status of this issue, or null when it has none. Issue statuses are in public preview and subject to change.",
             "args": [],
             "type": {
               "kind": "OBJECT",
@@ -53127,7 +53127,7 @@
           },
           {
             "name": "viewerCanSetStatus",
-            "description": "Whether the viewer can set this issue's status. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+            "description": "Whether the viewer can set this issue's status. Issue statuses are in public preview and subject to change.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -73639,7 +73639,7 @@
           },
           {
             "name": "setIssueStatus",
-            "description": "Sets the status of an issue, closing or reopening it when the status calls for it. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+            "description": "Sets the status of an issue, closing or reopening it when the status calls for it. Issue statuses are in public preview and subject to change.",
             "args": [
               {
                 "name": "input",
@@ -73686,6 +73686,33 @@
             "type": {
               "kind": "OBJECT",
               "name": "SetOrganizationInteractionLimitPayload",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "setPullRequestStatus",
+            "description": "Sets the planning status of a pull request. For example, selecting a status in a closed\ncategory closes an open pull request without merging it, while selecting a status in an\nopen category reopens a closed, unmerged pull request. These transitions require the\ncorresponding native permissions and must satisfy native pull request checks. Merged pull\nrequests accept only Done. Planning status changes do not change draft or ready-for-review\nstate. Planning statuses are in public preview and subject to change.\n",
+            "args": [
+              {
+                "name": "input",
+                "description": "Parameters for SetPullRequestStatus",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "SetPullRequestStatusInput",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "SetPullRequestStatusPayload",
               "ofType": null
             },
             "isDeprecated": false,
@@ -88767,7 +88794,7 @@
           },
           {
             "name": "planningStatuses",
-            "description": "The planning statuses issues in the organization's repositories can be in, or null when issue statuses aren't available. Planning statuses are returned in display order. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+            "description": "The planning statuses issues in the organization's repositories can be in. Planning statuses are returned in display order. Issue statuses are in public preview and subject to change.",
             "args": [
               {
                 "name": "after",
@@ -98004,11 +98031,11 @@
       {
         "kind": "OBJECT",
         "name": "PlanningStatus",
-        "description": "A planning status an issue can be in. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+        "description": "A planning status an issue or pull request can be in.",
         "fields": [
           {
             "name": "category",
-            "description": "The category of the planning status, which decides whether the issue is open or closed.",
+            "description": "The category of the planning status, which decides whether the issue or pull request is open or closed.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -98069,7 +98096,7 @@
       {
         "kind": "OBJECT",
         "name": "PlanningStatusCategory",
-        "description": "The category of a planning status, which decides whether the issue is open or closed. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+        "description": "The category of a planning status, which decides whether the issue or pull request is open or closed.",
         "fields": [
           {
             "name": "key",
@@ -98105,7 +98132,7 @@
           },
           {
             "name": "state",
-            "description": "The state an issue in this category has.",
+            "description": "The state an issue or pull request in this category has.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -98121,7 +98148,7 @@
           },
           {
             "name": "stateReason",
-            "description": "The reason a closed issue in this category was closed, or null when the category is open.",
+            "description": "The reason an issue or pull request in this category was closed, or null when the category is open.",
             "args": [],
             "type": {
               "kind": "ENUM",
@@ -111483,6 +111510,18 @@
             "deprecationReason": null
           },
           {
+            "name": "planningStatus",
+            "description": "The assigned planning status of this pull request, or null when it has none. Planning statuses are in public preview and subject to change.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "PlanningStatus",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "potentialMergeCommit",
             "description": "The commit that GitHub automatically generated to test if this pull request could be merged. This field will not return a value if the pull request is merged, or if the test merge commit is still being generated. See the `mergeable` field for more details on the mergeability of the pull request.",
             "args": [],
@@ -112800,6 +112839,22 @@
           {
             "name": "viewerCanReopen",
             "description": "Indicates if the object can be reopened by the viewer.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "viewerCanSetPlanningStatus",
+            "description": "Whether the viewer can set this pull request's planning status.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -136445,7 +136500,7 @@
           },
           {
             "name": "planningStatuses",
-            "description": "The planning statuses issues in this repository can be in, or null when issue statuses aren't available for this repository or viewer. Planning statuses are returned in display order. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+            "description": "The planning statuses issues in this repository can be in. Planning statuses are returned in display order. Issue statuses are in public preview and subject to change.",
             "args": [
               {
                 "name": "after",
@@ -143075,13 +143130,13 @@
           },
           {
             "name": "CODE_QUALITY",
-            "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+            "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
             "isDeprecated": false,
             "deprecationReason": null
           },
           {
             "name": "CODE_COVERAGE",
-            "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+            "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
             "isDeprecated": false,
             "deprecationReason": null
           },
@@ -150973,6 +151028,90 @@
             "type": {
               "kind": "OBJECT",
               "name": "Organization",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "SetPullRequestStatusInput",
+        "description": "Autogenerated input type of SetPullRequestStatus",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "clientMutationId",
+            "description": "A unique identifier for the client performing the mutation.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "pullRequestId",
+            "description": "The ID of the pull request to update.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "ID",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "statusId",
+            "description": "The ID of the planning status to set.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "ID",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "SetPullRequestStatusPayload",
+        "description": "Autogenerated return type of SetPullRequestStatus.",
+        "fields": [
+          {
+            "name": "clientMutationId",
+            "description": "A unique identifier for the client performing the mutation.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pullRequest",
+            "description": "The updated pull request.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "PullRequest",
               "ofType": null
             },
             "isDeprecated": false,
@@ -171510,7 +171649,7 @@
           },
           {
             "name": "statusId",
-            "description": "The Node ID of the planning status to move the issue into. It must be one listed in the owner's planningStatuses. The planning status decides whether the issue is open or closed and why, so the issue is closed or reopened if needed. `state` or `stateInput` can also be sent, but only with the same state and close reason as the planning status, and without `suggest: true`. When the planning status closes the issue, `stateInput.rationale` is used as the close rationale, and a Duplicate planning status takes the issue it duplicates from `stateInput.duplicateIssueId`. The issue's status can't be cleared. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+            "description": "The Node ID of the planning status to move the issue into. It must be one listed in the owner's planningStatuses. The planning status decides whether the issue is open or closed and why, so the issue is closed or reopened if needed. `state` or `stateInput` can also be sent, but only with the same state and close reason as the planning status, and without `suggest: true`. When the planning status closes the issue, `stateInput.rationale` is used as the close rationale, and a Duplicate planning status takes the issue it duplicates from `stateInput.duplicateIssueId`. The issue's status can't be cleared. Issue statuses are in public preview and subject to change.",
             "type": {
               "kind": "SCALAR",
               "name": "ID",
@@ -177951,7 +178090,7 @@
           },
           {
             "name": "planningStatuses",
-            "description": "The planning statuses issues in the user's repositories can be in, or null when issue statuses aren't available. Planning statuses are returned in display order. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.",
+            "description": "The planning statuses issues in the user's repositories can be in. Planning statuses are returned in display order. Issue statuses are in public preview and subject to change.",
             "args": [
               {
                 "name": "after",
