@@ -6920,6 +6920,25 @@ type DocumentContentRevision implements Node {
   summaryContentHash: String
 }
 
+"""
+Filters document content events using the content's values in the event. All
+supplied conditions must match. IDs must be UUIDs. Exclusions with `neq` or
+`nin` do not match an unset relationship, such as content that does not belong to a document.
+"""
+input DocumentContentSubscriptionFilter {
+  """Filter by document content ID."""
+  id: IDComparator
+
+  """Filter by the ID of the document that the content belongs to."""
+  documentId: IDComparator
+
+  """Filter by the ID of the issue that the content belongs to."""
+  issueId: IDComparator
+
+  """Filter by the ID of the project that the content belongs to."""
+  projectId: IDComparator
+}
+
 """Document creation date sorting options."""
 input DocumentCreatedAtSort {
   """Whether nulls should be sorted first or last"""
@@ -7665,6 +7684,14 @@ input DocumentSortInput {
 
   """Sort by document last-updated date."""
   updatedAt: DocumentUpdatedAtSort
+}
+
+"""
+Filters document events using the document's values in the event. All supplied conditions must match. IDs must be UUIDs.
+"""
+input DocumentSubscriptionFilter {
+  """Filter by document ID."""
+  id: IDComparator
 }
 
 """Document title sorting options."""
@@ -14542,6 +14569,13 @@ input IssueCollectionFilter {
   triagedAt: NullableDateComparator
 
   """
+  Conditions on the team whose triage the issue last left. It stays set when the
+  issue later moves to another team. Use null: true for issues without a
+  recorded team, including issues triaged before the team was recorded.
+  """
+  triagedFromTeam: NullableTeamFilter
+
+  """
   Conditions on the recorded completion time. Use null: false to require a
   completion time, or a date range to find issues completed during that period.
   """
@@ -15166,6 +15200,13 @@ input IssueFilter {
   Conditions on when the issue last left triage. The value is unset before triage is completed and after re-entering triage.
   """
   triagedAt: NullableDateComparator
+
+  """
+  Conditions on the team whose triage the issue last left. It stays set when the
+  issue later moves to another team. Use null: true for issues without a
+  recorded team, including issues triaged before the team was recorded.
+  """
+  triagedFromTeam: NullableTeamFilter
 
   """
   Conditions on the recorded completion time. Use null: false to require a
@@ -18560,6 +18601,56 @@ input IssueUpdateInput {
   autoClosedByParentClosing: Boolean
 }
 
+"""The Linear status to use when a Jira status changes."""
+input JiraMigrationFromJiraInput {
+  """The exact Jira status name."""
+  jiraStatusName: String!
+
+  """
+  The Linear status ID. Omit or pass null to use the default status matching during import and sync.
+  """
+  linearStatusId: String
+}
+
+"""
+Choose how to match statuses and optionally override individual matches in
+either direction. Linear issue status IDs require an existing team. For new
+teams, use workspace project status IDs. Each direction accepts up to 250
+distinct sources.
+"""
+input JiraMigrationStatusMappingInput {
+  """
+  Omit or pass null to use generated matches when enabled and available,
+  otherwise legacy matching. Set false to force legacy matching for statuses
+  without overrides. Set true to request generated matches explicitly. True
+  requires generation to be available and cannot be combined with custom
+  entries. Generation runs after linking and does not change the initial import.
+  """
+  useGenerated: Boolean
+
+  """
+  Overrides from Jira to Linear. These also set the initial status of imported
+  issues or epics. Statuses without an override use the normal import rules.
+  """
+  jiraToLinear: [JiraMigrationFromJiraInput!]
+
+  """
+  Overrides from Linear to Jira. Omit for no overrides in this direction.
+  """
+  linearToJira: [JiraMigrationToJiraInput!]
+}
+
+"""The Jira status to use when a Linear status changes."""
+input JiraMigrationToJiraInput {
+  """The Linear status ID."""
+  linearStatusId: String!
+
+  """
+  The exact Jira status name. Omit or pass null to use the default status matching during sync.
+  """
+  jiraStatusName: String
+}
+
 """
 A Linear record of a project on a connected Jira site that has been imported,
 synced with a team, or both. id is the Linear UUID; externalId and key identify
@@ -18870,6 +18961,16 @@ input JiraProjectMigrateSyncInput {
   issues back to Jira. The legacyJiraToLinear mode is not accepted for a new migration.
   """
   syncDirection: JiraSyncDirection!
+
+  """
+  How to sync Jira and Linear issue statuses. Omit to keep the default matching behavior.
+  """
+  issueStatusMapping: JiraMigrationStatusMappingInput
+
+  """
+  How to sync Jira epic statuses and Linear project statuses. Omit to keep the default matching behavior.
+  """
+  projectStatusMapping: JiraMigrationStatusMappingInput
 }
 
 """Why one project of a Jira project migration failed its checks."""
@@ -18884,7 +18985,8 @@ type JiraProjectMigrationError {
 """Why one project of a Jira project migration failed its checks."""
 enum JiraProjectMigrationErrorCode {
   """
-  The project has no import and no sync, no team, a new team without an import, or not exactly one of an ID and a key.
+  The project has invalid status mappings, no import and no sync, no team, a new
+  team without an import, or not exactly one of an ID and a key.
   """
   invalidOptions
 
@@ -25470,6 +25572,13 @@ input NullableIssueFilter {
   Conditions on when the issue last left triage. The value is unset before triage is completed and after re-entering triage.
   """
   triagedAt: NullableDateComparator
+
+  """
+  Conditions on the team whose triage the issue last left. It stays set when the
+  issue later moves to another team. Use null: true for issues without a
+  recorded team, including issues triaged before the team was recorded.
+  """
+  triagedFromTeam: NullableTeamFilter
 
   """
   Conditions on the recorded completion time. Use null: false to require a
@@ -41793,22 +41902,40 @@ type Subscription {
   cycleArchived: Cycle!
 
   """Triggered when a document is created"""
-  documentCreated: Document!
+  documentCreated(
+    """Optional filter for document subscription events."""
+    filter: DocumentSubscriptionFilter
+  ): Document!
 
   """Triggered when a document is updated"""
-  documentUpdated: Document!
+  documentUpdated(
+    """Optional filter for document subscription events."""
+    filter: DocumentSubscriptionFilter
+  ): Document!
 
   """Triggered when a document is archived"""
-  documentArchived: Document!
+  documentArchived(
+    """Optional filter for document subscription events."""
+    filter: DocumentSubscriptionFilter
+  ): Document!
 
   """Triggered when a document is unarchived"""
-  documentUnarchived: Document!
+  documentUnarchived(
+    """Optional filter for document subscription events."""
+    filter: DocumentSubscriptionFilter
+  ): Document!
 
   """Triggered when a document content is created"""
-  documentContentCreated: DocumentContent!
+  documentContentCreated(
+    """Optional filter for document content subscription events."""
+    filter: DocumentContentSubscriptionFilter
+  ): DocumentContent!
 
   """Triggered when a document content is updated"""
-  documentContentUpdated: DocumentContent!
+  documentContentUpdated(
+    """Optional filter for document content subscription events."""
+    filter: DocumentContentSubscriptionFilter
+  ): DocumentContent!
 
   """Triggered when a team is created"""
   teamCreated: Team!

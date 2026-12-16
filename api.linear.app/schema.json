@@ -13066,6 +13066,16 @@
             "defaultValue": null
           },
           {
+            "name": "triagedFromTeam",
+            "description": "Conditions on the team whose triage the issue last left. It stays set when the issue later moves to another team. Use null: true for issues without a recorded team, including issues triaged before the team was recorded.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableTeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
             "name": "completedAt",
             "description": "Conditions on the recorded completion time. Use null: false to require a completion time, or a date range to find issues completed during that period.",
             "type": {
@@ -14800,16 +14810,243 @@
       },
       {
         "kind": "INPUT_OBJECT",
-        "name": "CyclePeriodComparator",
-        "description": "Conditions on when an issue joined its cycle relative to the cycle’s schedule. This uses the recorded cycle assignment time, not the issue’s creation time.",
+        "name": "NullableTeamFilter",
+        "description": "Filters an optional relation to teams. Use null to test whether the relation is set, or supply property conditions to filter the related object.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": "Comparator for the team name.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "key",
+            "description": "The team key used as the prefix of its issue identifiers, such as ENG in ENG-123.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "description",
+            "description": "Comparator for the team description.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableStringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "private",
+            "description": "[DEPRECATED] Comparator for the team privacy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "visibility",
+            "description": "Comparator for the team visibility.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamVisibilityComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "members",
+            "description": "Filters that the team's members must satisfy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UserCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "users",
+            "description": "Filters that the team's members must satisfy. Alias of `members` matching the filter shape produced by the app; prefer `members`.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UserCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "owners",
+            "description": "Conditions on users who own this team. Team ownership is separate from the workspace owner role.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UserCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "retiredAt",
+            "description": "The time the team was retired. Use { null: true } for teams that are not retired; retirement is separate from archiving for deletion.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableDateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "issues",
+            "description": "Filters that the team's issues must satisfy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IssueCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "parent",
+            "description": "Conditions on the immediate parent team. Use { null: true } to find top-level teams.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableTeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "ancestors",
+            "description": "Conditions on the parent team and all teams above it in the hierarchy. The team itself is excluded.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "restrictedBy",
+            "description": "Filters that the private team forming this team's visibility boundary must satisfy. Only relevant for non-public teams.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableTeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "releasePipelines",
+            "description": "Conditions on release pipelines associated with the team. To combine tests, put each in a separate and entry: at one level, and takes precedence over or, then length, then every, then some or direct properties.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "ReleasePipelineCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "null",
+            "description": "True matches a missing relation; false requires a relation to be set. A direct null: true condition takes precedence over other property conditions in this filter.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "and",
+            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "NullableTeamFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "or",
+            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "NullableTeamFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "IDComparator",
+        "description": "Compares resource UUIDs by equality or list membership. All supplied conditions must match. Use `in` to fetch a known set of resources; an empty `in` list matches nothing. Human-readable identifiers are accepted only by the entity-specific ID comparators.",
         "fields": null,
         "inputFields": [
           {
             "name": "eq",
             "description": "Matches the given value.",
             "type": {
-              "kind": "ENUM",
-              "name": "CyclePeriod",
+              "kind": "SCALAR",
+              "name": "ID",
               "ofType": null
             },
             "defaultValue": null
@@ -14818,8 +15055,8 @@
             "name": "neq",
             "description": "Excludes the given value.",
             "type": {
-              "kind": "ENUM",
-              "name": "CyclePeriod",
+              "kind": "SCALAR",
+              "name": "ID",
               "ofType": null
             },
             "defaultValue": null
@@ -14834,8 +15071,8 @@
                 "kind": "NON_NULL",
                 "name": null,
                 "ofType": {
-                  "kind": "ENUM",
-                  "name": "CyclePeriod",
+                  "kind": "SCALAR",
+                  "name": "ID",
                   "ofType": null
                 }
               }
@@ -14844,7 +15081,87 @@
           },
           {
             "name": "nin",
-            "description": "Excludes every value in the list, and includes null. An empty list adds no restriction.",
+            "description": "Excludes every value in the list. An empty list adds no restriction.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "ID",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "BooleanComparator",
+        "description": "Filters a boolean field. Use `{ eq: true }` to require it to be enabled, or `{ eq: false }` to require it to be disabled. A missing value does not match either condition.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "eq",
+            "description": "Matches this boolean value.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "neq",
+            "description": "Matches the opposite boolean value.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "TeamVisibilityComparator",
+        "description": "Filters teams by visibility: `public` teams have no private-team boundary, `restricted` teams inherit one from a parent, and `private` teams define their own. All supplied conditions must match. Filtering does not grant access to teams you cannot view.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "eq",
+            "description": "Matches teams with this visibility.",
+            "type": {
+              "kind": "ENUM",
+              "name": "TeamVisibility",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "neq",
+            "description": "Excludes teams with this visibility.",
+            "type": {
+              "kind": "ENUM",
+              "name": "TeamVisibility",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "in",
+            "description": "Matches any visibility in the list. An empty list matches no teams.",
             "type": {
               "kind": "LIST",
               "name": null,
@@ -14853,7 +15170,7 @@
                 "name": null,
                 "ofType": {
                   "kind": "ENUM",
-                  "name": "CyclePeriod",
+                  "name": "TeamVisibility",
                   "ofType": null
                 }
               }
@@ -14861,12 +15178,20 @@
             "defaultValue": null
           },
           {
-            "name": "null",
-            "description": "Set to true to match resources with no value, or false to require a value. For example, `{ null: true }` finds unset values; `{ eq: null }` is not a substitute.",
+            "name": "nin",
+            "description": "Excludes every visibility in the list. An empty list adds no restriction.",
             "type": {
-              "kind": "SCALAR",
-              "name": "Boolean",
-              "ofType": null
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "TeamVisibility",
+                  "ofType": null
+                }
+              }
             },
             "defaultValue": null
           }
@@ -14877,27 +15202,27 @@
       },
       {
         "kind": "ENUM",
-        "name": "CyclePeriod",
-        "description": "When an issue was added relative to its cycle.",
+        "name": "TeamVisibility",
+        "description": "The visibility of a team. A team can be public, private, or restricted within an enclosing private-team boundary.",
         "fields": null,
         "inputFields": null,
         "interfaces": null,
         "enumValues": [
           {
-            "name": "before",
-            "description": "Added before the cycle or during its first 24 hours.",
+            "name": "public",
+            "description": null,
             "isDeprecated": false,
             "deprecationReason": null
           },
           {
-            "name": "during",
-            "description": "Added after the first 24 hours and before the cycle ended.",
+            "name": "restricted",
+            "description": null,
             "isDeprecated": false,
             "deprecationReason": null
           },
           {
-            "name": "after",
-            "description": "Added at or after the cycle ended.",
+            "name": "private",
+            "description": null,
             "isDeprecated": false,
             "deprecationReason": null
           }
@@ -14906,155 +15231,8 @@
       },
       {
         "kind": "INPUT_OBJECT",
-        "name": "NullableTimelessDateComparator",
-        "description": "Compares optional calendar dates using YYYY-MM-DD strings or durations relative to the day the filter runs, such as `-P7D`. All supplied conditions must match. Use `{ null: true }` for missing dates; `nin` also includes missing values, while `neq` and range comparisons do not.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "eq",
-            "description": "Matches the given value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "TimelessDateOrDuration",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "neq",
-            "description": "Excludes the given value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "TimelessDateOrDuration",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "in",
-            "description": "Matches any value in the list. An empty list matches nothing.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "TimelessDateOrDuration",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "nin",
-            "description": "Excludes every value in the list, and includes null. An empty list adds no restriction.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "TimelessDateOrDuration",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "null",
-            "description": "Set to true to match resources with no value, or false to require a value. For example, `{ null: true }` finds unset values; `{ eq: null }` is not a substitute.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "Boolean",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "lt",
-            "description": "Matches values less than the given value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "TimelessDateOrDuration",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "lte",
-            "description": "Matches values less than or equal to the given value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "TimelessDateOrDuration",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "gt",
-            "description": "Matches values greater than the given value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "TimelessDateOrDuration",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "gte",
-            "description": "Matches values greater than or equal to the given value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "TimelessDateOrDuration",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "today",
-            "description": "Matches today's calendar day, or its complement when false. Uses timezone, defaulting to UTC.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "Boolean",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "timezone",
-            "description": "Timezone for calendar dates. Saved views use one timezone for all date filters.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "String",
-              "ofType": null
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "SCALAR",
-        "name": "TimelessDateOrDuration",
-        "description": "A YYYY-MM-DD calendar date or an ISO 8601 duration relative to today, such as `-P7D` for seven days ago. Durations stay relative in saved filters and are resolved each time the filter runs. Use a fixed date when the boundary should stay unchanged.",
-        "fields": null,
-        "inputFields": null,
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "NullableUserFilter",
-        "description": "Filters an optional relation to users. Use null to test whether the relation is set, or supply property conditions to filter the related object.",
+        "name": "UserCollectionFilter",
+        "description": "Filters a related collection of users. Use some or every to test its members and length to test its size, for example length: { eq: 0 } for an empty collection. Direct property filters act as some only when no collection clause is supplied.",
         "fields": null,
         "inputFields": [
           {
@@ -15198,18 +15376,8 @@
             "defaultValue": null
           },
           {
-            "name": "null",
-            "description": "True matches a missing relation; false requires a relation to be set. A direct null: true condition takes precedence over other property conditions in this filter.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "Boolean",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
             "name": "and",
-            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
+            "description": "All of these collection conditions must match. Each can test a different member of the collection.",
             "type": {
               "kind": "LIST",
               "name": null,
@@ -15218,7 +15386,7 @@
                 "name": null,
                 "ofType": {
                   "kind": "INPUT_OBJECT",
-                  "name": "NullableUserFilter",
+                  "name": "UserCollectionFilter",
                   "ofType": null
                 }
               }
@@ -15227,7 +15395,7 @@
           },
           {
             "name": "or",
-            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
+            "description": "At least one of these collection conditions must match.",
             "type": {
               "kind": "LIST",
               "name": null,
@@ -15236,56 +15404,7 @@
                 "name": null,
                 "ofType": {
                   "kind": "INPUT_OBJECT",
-                  "name": "NullableUserFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "IDComparator",
-        "description": "Compares resource UUIDs by equality or list membership. All supplied conditions must match. Use `in` to fetch a known set of resources; an empty `in` list matches nothing. Human-readable identifiers are accepted only by the entity-specific ID comparators.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "eq",
-            "description": "Matches the given value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "ID",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "neq",
-            "description": "Excludes the given value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "ID",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "in",
-            "description": "Matches any value in the list. An empty list matches nothing.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "ID",
+                  "name": "UserCollectionFilter",
                   "ofType": null
                 }
               }
@@ -15293,50 +15412,31 @@
             "defaultValue": null
           },
           {
-            "name": "nin",
-            "description": "Excludes every value in the list. An empty list adds no restriction.",
+            "name": "some",
+            "description": "Filters that needs to be matched by some users.",
             "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "SCALAR",
-                  "name": "ID",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "BooleanComparator",
-        "description": "Filters a boolean field. Use `{ eq: true }` to require it to be enabled, or `{ eq: false }` to require it to be disabled. A missing value does not match either condition.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "eq",
-            "description": "Matches this boolean value.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "Boolean",
+              "kind": "INPUT_OBJECT",
+              "name": "UserFilter",
               "ofType": null
             },
             "defaultValue": null
           },
           {
-            "name": "neq",
-            "description": "Matches the opposite boolean value.",
+            "name": "every",
+            "description": "Filters that needs to be matched by all users.",
             "type": {
-              "kind": "SCALAR",
-              "name": "Boolean",
+              "kind": "INPUT_OBJECT",
+              "name": "UserFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "length",
+            "description": "The number of related objects, before applying some or every. Use { eq: 0 } to find an empty collection.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NumberComparator",
               "ofType": null
             },
             "defaultValue": null
@@ -15448,6 +15548,16 @@
             "type": {
               "kind": "INPUT_OBJECT",
               "name": "NullableDateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "triagedFromTeam",
+            "description": "Conditions on the team whose triage the issue last left. It stays set when the issue later moves to another team. Use null: true for issues without a recorded team, including issues triaged before the team was recorded.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableTeamFilter",
               "ofType": null
             },
             "defaultValue": null
@@ -16115,6 +16225,456 @@
       },
       {
         "kind": "INPUT_OBJECT",
+        "name": "CyclePeriodComparator",
+        "description": "Conditions on when an issue joined its cycle relative to the cycle’s schedule. This uses the recorded cycle assignment time, not the issue’s creation time.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "eq",
+            "description": "Matches the given value.",
+            "type": {
+              "kind": "ENUM",
+              "name": "CyclePeriod",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "neq",
+            "description": "Excludes the given value.",
+            "type": {
+              "kind": "ENUM",
+              "name": "CyclePeriod",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "in",
+            "description": "Matches any value in the list. An empty list matches nothing.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "CyclePeriod",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "nin",
+            "description": "Excludes every value in the list, and includes null. An empty list adds no restriction.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "CyclePeriod",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "null",
+            "description": "Set to true to match resources with no value, or false to require a value. For example, `{ null: true }` finds unset values; `{ eq: null }` is not a substitute.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "CyclePeriod",
+        "description": "When an issue was added relative to its cycle.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "before",
+            "description": "Added before the cycle or during its first 24 hours.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "during",
+            "description": "Added after the first 24 hours and before the cycle ended.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "after",
+            "description": "Added at or after the cycle ended.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "NullableTimelessDateComparator",
+        "description": "Compares optional calendar dates using YYYY-MM-DD strings or durations relative to the day the filter runs, such as `-P7D`. All supplied conditions must match. Use `{ null: true }` for missing dates; `nin` also includes missing values, while `neq` and range comparisons do not.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "eq",
+            "description": "Matches the given value.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "TimelessDateOrDuration",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "neq",
+            "description": "Excludes the given value.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "TimelessDateOrDuration",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "in",
+            "description": "Matches any value in the list. An empty list matches nothing.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "TimelessDateOrDuration",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "nin",
+            "description": "Excludes every value in the list, and includes null. An empty list adds no restriction.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "TimelessDateOrDuration",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "null",
+            "description": "Set to true to match resources with no value, or false to require a value. For example, `{ null: true }` finds unset values; `{ eq: null }` is not a substitute.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "lt",
+            "description": "Matches values less than the given value.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "TimelessDateOrDuration",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "lte",
+            "description": "Matches values less than or equal to the given value.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "TimelessDateOrDuration",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "gt",
+            "description": "Matches values greater than the given value.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "TimelessDateOrDuration",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "gte",
+            "description": "Matches values greater than or equal to the given value.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "TimelessDateOrDuration",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "today",
+            "description": "Matches today's calendar day, or its complement when false. Uses timezone, defaulting to UTC.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "timezone",
+            "description": "Timezone for calendar dates. Saved views use one timezone for all date filters.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "SCALAR",
+        "name": "TimelessDateOrDuration",
+        "description": "A YYYY-MM-DD calendar date or an ISO 8601 duration relative to today, such as `-P7D` for seven days ago. Durations stay relative in saved filters and are resolved each time the filter runs. Use a fixed date when the boundary should stay unchanged.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "NullableUserFilter",
+        "description": "Filters an optional relation to users. Use null to test whether the relation is set, or supply property conditions to filter the related object.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": "Comparator for the user's name.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "displayName",
+            "description": "Comparator for the user's display name.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "email",
+            "description": "Comparator for the user's email.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "active",
+            "description": "Whether the user is active in the workspace. This is account membership state, not whether the user is currently online.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "assignedIssues",
+            "description": "Conditions on issues assigned to the user. Use some to find a user with a matching issue, or length to test the number of assigned issues.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IssueCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "admin",
+            "description": "Whether the user has the workspace admin role. Workspace owners have a separate role; use owner to test for them.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "owner",
+            "description": "Whether the user has the workspace owner role. This does not test ownership of a team.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "invited",
+            "description": "Comparator for the user's invited status.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "isInvited",
+            "description": "Comparator for the user's invited status.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "app",
+            "description": "Whether the user represents an installed application rather than a person.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "isMe",
+            "description": "Use { eq: true } for the authenticated user or { eq: false } for other users. The value is a BooleanComparator, not a bare boolean.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "null",
+            "description": "True matches a missing relation; false requires a relation to be set. A direct null: true condition takes precedence over other property conditions in this filter.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "and",
+            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "NullableUserFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "or",
+            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "NullableUserFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
         "name": "NullableTemplateFilter",
         "description": "Conditions on an optional template relation. Use null to test whether the relation is set, or supply template fields to filter the related record. Combine conditions with `and` or `or`.",
         "fields": null,
@@ -16229,1441 +16789,6 @@
                 "ofType": {
                   "kind": "INPUT_OBJECT",
                   "name": "NullableTemplateFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "NullableTeamFilter",
-        "description": "Filters an optional relation to teams. Use null to test whether the relation is set, or supply property conditions to filter the related object.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "id",
-            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IDComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "createdAt",
-            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "updatedAt",
-            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "name",
-            "description": "Comparator for the team name.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "key",
-            "description": "The team key used as the prefix of its issue identifiers, such as ENG in ENG-123.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "description",
-            "description": "Comparator for the team description.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableStringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "private",
-            "description": "[DEPRECATED] Comparator for the team privacy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "visibility",
-            "description": "Comparator for the team visibility.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamVisibilityComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "members",
-            "description": "Filters that the team's members must satisfy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "UserCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "users",
-            "description": "Filters that the team's members must satisfy. Alias of `members` matching the filter shape produced by the app; prefer `members`.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "UserCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "owners",
-            "description": "Conditions on users who own this team. Team ownership is separate from the workspace owner role.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "UserCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "retiredAt",
-            "description": "The time the team was retired. Use { null: true } for teams that are not retired; retirement is separate from archiving for deletion.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableDateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "issues",
-            "description": "Filters that the team's issues must satisfy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IssueCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "parent",
-            "description": "Conditions on the immediate parent team. Use { null: true } to find top-level teams.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableTeamFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "ancestors",
-            "description": "Conditions on the parent team and all teams above it in the hierarchy. The team itself is excluded.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "restrictedBy",
-            "description": "Filters that the private team forming this team's visibility boundary must satisfy. Only relevant for non-public teams.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableTeamFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "releasePipelines",
-            "description": "Conditions on release pipelines associated with the team. To combine tests, put each in a separate and entry: at one level, and takes precedence over or, then length, then every, then some or direct properties.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "ReleasePipelineCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "null",
-            "description": "True matches a missing relation; false requires a relation to be set. A direct null: true condition takes precedence over other property conditions in this filter.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "Boolean",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "and",
-            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "NullableTeamFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "or",
-            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "NullableTeamFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "TeamVisibilityComparator",
-        "description": "Filters teams by visibility: `public` teams have no private-team boundary, `restricted` teams inherit one from a parent, and `private` teams define their own. All supplied conditions must match. Filtering does not grant access to teams you cannot view.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "eq",
-            "description": "Matches teams with this visibility.",
-            "type": {
-              "kind": "ENUM",
-              "name": "TeamVisibility",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "neq",
-            "description": "Excludes teams with this visibility.",
-            "type": {
-              "kind": "ENUM",
-              "name": "TeamVisibility",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "in",
-            "description": "Matches any visibility in the list. An empty list matches no teams.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "ENUM",
-                  "name": "TeamVisibility",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "nin",
-            "description": "Excludes every visibility in the list. An empty list adds no restriction.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "ENUM",
-                  "name": "TeamVisibility",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "ENUM",
-        "name": "TeamVisibility",
-        "description": "The visibility of a team. A team can be public, private, or restricted within an enclosing private-team boundary.",
-        "fields": null,
-        "inputFields": null,
-        "interfaces": null,
-        "enumValues": [
-          {
-            "name": "public",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "restricted",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "private",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          }
-        ],
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "UserCollectionFilter",
-        "description": "Filters a related collection of users. Use some or every to test its members and length to test its size, for example length: { eq: 0 } for an empty collection. Direct property filters act as some only when no collection clause is supplied.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "id",
-            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IDComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "createdAt",
-            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "updatedAt",
-            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "name",
-            "description": "Comparator for the user's name.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "displayName",
-            "description": "Comparator for the user's display name.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "email",
-            "description": "Comparator for the user's email.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "active",
-            "description": "Whether the user is active in the workspace. This is account membership state, not whether the user is currently online.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "assignedIssues",
-            "description": "Conditions on issues assigned to the user. Use some to find a user with a matching issue, or length to test the number of assigned issues.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IssueCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "admin",
-            "description": "Whether the user has the workspace admin role. Workspace owners have a separate role; use owner to test for them.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "owner",
-            "description": "Whether the user has the workspace owner role. This does not test ownership of a team.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "invited",
-            "description": "Comparator for the user's invited status.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "isInvited",
-            "description": "Comparator for the user's invited status.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "app",
-            "description": "Whether the user represents an installed application rather than a person.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "isMe",
-            "description": "Use { eq: true } for the authenticated user or { eq: false } for other users. The value is a BooleanComparator, not a bare boolean.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "and",
-            "description": "All of these collection conditions must match. Each can test a different member of the collection.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "UserCollectionFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "or",
-            "description": "At least one of these collection conditions must match.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "UserCollectionFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "some",
-            "description": "Filters that needs to be matched by some users.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "UserFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "every",
-            "description": "Filters that needs to be matched by all users.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "UserFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "length",
-            "description": "The number of related objects, before applying some or every. Use { eq: 0 } to find an empty collection.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NumberComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "UserFilter",
-        "description": "Filters users by identity, workspace role, active or invited state, or assigned issues. Supplied conditions must match together; use and and or to combine nested filters.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "id",
-            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IDComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "createdAt",
-            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "updatedAt",
-            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "name",
-            "description": "Comparator for the user's name.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "displayName",
-            "description": "Comparator for the user's display name.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "email",
-            "description": "Comparator for the user's email.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "active",
-            "description": "Whether the user is active in the workspace. This is account membership state, not whether the user is currently online.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "assignedIssues",
-            "description": "Conditions on issues assigned to the user. Use some to find a user with a matching issue, or length to test the number of assigned issues.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IssueCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "admin",
-            "description": "Whether the user has the workspace admin role. Workspace owners have a separate role; use owner to test for them.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "owner",
-            "description": "Whether the user has the workspace owner role. This does not test ownership of a team.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "invited",
-            "description": "Comparator for the user's invited status.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "isInvited",
-            "description": "Comparator for the user's invited status.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "app",
-            "description": "Whether the user represents an installed application rather than a person.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "isMe",
-            "description": "Use { eq: true } for the authenticated user or { eq: false } for other users. The value is a BooleanComparator, not a bare boolean.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "and",
-            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "UserFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "or",
-            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "UserFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "TeamCollectionFilter",
-        "description": "Filters a related collection of teams. Use some or every to test its members and length to test its size, for example length: { eq: 0 } for an empty collection. Direct property filters act as some only when no collection clause is supplied.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "id",
-            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IDComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "createdAt",
-            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "updatedAt",
-            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "and",
-            "description": "All of these collection conditions must match. Each can test a different member of the collection.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "TeamCollectionFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "or",
-            "description": "At least one of these collection conditions must match.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "TeamCollectionFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "some",
-            "description": "Filters that needs to be matched by some teams.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "every",
-            "description": "Filters that needs to be matched by all teams.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "length",
-            "description": "The number of related objects, before applying some or every. Use { eq: 0 } to find an empty collection.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NumberComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "parent",
-            "description": "Conditions on a team’s immediate parent. Use { null: true } to require a top-level team.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableTeamFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "ancestors",
-            "description": "Filters that the team's ancestors must satisfy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "TeamFilter",
-        "description": "Filters teams by name, key, visibility, retirement, people, hierarchy, issues, or release pipelines. Supplied conditions must match together; use and and or to combine nested filters.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "id",
-            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IDComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "createdAt",
-            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "updatedAt",
-            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "name",
-            "description": "Comparator for the team name.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "key",
-            "description": "The team key used as the prefix of its issue identifiers, such as ENG in ENG-123.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "description",
-            "description": "Comparator for the team description.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableStringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "private",
-            "description": "[DEPRECATED] Comparator for the team privacy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "visibility",
-            "description": "Comparator for the team visibility.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamVisibilityComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "members",
-            "description": "Filters that the team's members must satisfy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "UserCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "users",
-            "description": "Filters that the team's members must satisfy. Alias of `members` matching the filter shape produced by the app; prefer `members`.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "UserCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "owners",
-            "description": "Conditions on users who own this team. Team ownership is separate from the workspace owner role.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "UserCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "retiredAt",
-            "description": "The time the team was retired. Use { null: true } for teams that are not retired; retirement is separate from archiving for deletion.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableDateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "issues",
-            "description": "Filters that the team's issues must satisfy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IssueCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "parent",
-            "description": "Conditions on the immediate parent team. Use { null: true } to find top-level teams.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableTeamFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "ancestors",
-            "description": "Conditions on the parent team and all teams above it in the hierarchy. The team itself is excluded.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "restrictedBy",
-            "description": "Filters that the private team forming this team's visibility boundary must satisfy. Only relevant for non-public teams.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NullableTeamFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "releasePipelines",
-            "description": "Conditions on release pipelines associated with the team. To combine tests, put each in a separate and entry: at one level, and takes precedence over or, then length, then every, then some or direct properties.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "ReleasePipelineCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "and",
-            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "TeamFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "or",
-            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "TeamFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "ReleasePipelineCollectionFilter",
-        "description": "Filters pipelines related to a team. Use some or every to test pipeline properties, or length to test how many pipelines are associated. Combine separate tests as entries in and; at one level, and takes precedence over or, then length, then every, then some or direct properties.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "id",
-            "description": "Comparator for the identifier.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IDComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "createdAt",
-            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "updatedAt",
-            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "name",
-            "description": "Comparator for the pipeline name.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "isProduction",
-            "description": "Comparator for the pipeline production flag.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "type",
-            "description": "Comparator for the pipeline type.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "ReleasePipelineTypeComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "teams",
-            "description": "Filters that the release pipeline's teams must satisfy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "and",
-            "description": "All of these collection conditions must match. Each can test a different member of the collection.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "ReleasePipelineCollectionFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "or",
-            "description": "At least one of these collection conditions must match.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "ReleasePipelineCollectionFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "some",
-            "description": "Filters that needs to be matched by some release pipelines.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "ReleasePipelineFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "every",
-            "description": "Filters that needs to be matched by all release pipelines.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "ReleasePipelineFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "length",
-            "description": "The number of pipelines associated with the team. Use { eq: 0 } for no pipelines. To combine this with other collection tests, place each test in a separate and entry.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "NumberComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "ReleasePipelineTypeComparator",
-        "description": "Comparator for release pipeline type.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "eq",
-            "description": "Matches the given value.",
-            "type": {
-              "kind": "ENUM",
-              "name": "ReleasePipelineType",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "neq",
-            "description": "Excludes the given value.",
-            "type": {
-              "kind": "ENUM",
-              "name": "ReleasePipelineType",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "in",
-            "description": "Matches any value in the list. An empty list matches nothing.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "ENUM",
-                  "name": "ReleasePipelineType",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "nin",
-            "description": "Excludes every value in the list, and includes null. An empty list adds no restriction.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "ENUM",
-                  "name": "ReleasePipelineType",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "null",
-            "description": "Set to true to match resources with no value, or false to require a value. For example, `{ null: true }` finds unset values; `{ eq: null }` is not a substitute.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "Boolean",
-              "ofType": null
-            },
-            "defaultValue": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "ENUM",
-        "name": "ReleasePipelineType",
-        "description": "How a pipeline creates and manages releases. Continuous pipelines create completed releases and reuse matching version and commit SHA pairs on repeated syncs. Scheduled pipelines accumulate issues into a started release that is explicitly completed.",
-        "fields": null,
-        "inputFields": null,
-        "interfaces": null,
-        "enumValues": [
-          {
-            "name": "continuous",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "scheduled",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          }
-        ],
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "ReleasePipelineFilter",
-        "description": "Filters release pipelines by name, production status, pipeline type, or teams. Supplied conditions must match together; use and and or to combine nested filters.",
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "id",
-            "description": "Comparator for the identifier.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "IDComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "createdAt",
-            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "updatedAt",
-            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "DateComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "name",
-            "description": "Comparator for the pipeline name.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "StringComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "isProduction",
-            "description": "Comparator for the pipeline production flag.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "BooleanComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "type",
-            "description": "Comparator for the pipeline type.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "ReleasePipelineTypeComparator",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "teams",
-            "description": "Filters that the release pipeline's teams must satisfy.",
-            "type": {
-              "kind": "INPUT_OBJECT",
-              "name": "TeamCollectionFilter",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "and",
-            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "ReleasePipelineFilter",
-                  "ofType": null
-                }
-              }
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "or",
-            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
-            "type": {
-              "kind": "LIST",
-              "name": null,
-              "ofType": {
-                "kind": "NON_NULL",
-                "name": null,
-                "ofType": {
-                  "kind": "INPUT_OBJECT",
-                  "name": "ReleasePipelineFilter",
                   "ofType": null
                 }
               }
@@ -17972,6 +17097,16 @@
             "type": {
               "kind": "INPUT_OBJECT",
               "name": "NullableDateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "triagedFromTeam",
+            "description": "Conditions on the team whose triage the issue last left. It stays set when the issue later moves to another team. Use null: true for issues without a recorded team, including issues triaged before the team was recorded.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableTeamFilter",
               "ofType": null
             },
             "defaultValue": null
@@ -18944,6 +18079,714 @@
               "kind": "SCALAR",
               "name": "Boolean",
               "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "TeamFilter",
+        "description": "Filters teams by name, key, visibility, retirement, people, hierarchy, issues, or release pipelines. Supplied conditions must match together; use and and or to combine nested filters.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": "Comparator for the team name.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "key",
+            "description": "The team key used as the prefix of its issue identifiers, such as ENG in ENG-123.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "description",
+            "description": "Comparator for the team description.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableStringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "private",
+            "description": "[DEPRECATED] Comparator for the team privacy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "visibility",
+            "description": "Comparator for the team visibility.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamVisibilityComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "members",
+            "description": "Filters that the team's members must satisfy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UserCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "users",
+            "description": "Filters that the team's members must satisfy. Alias of `members` matching the filter shape produced by the app; prefer `members`.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UserCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "owners",
+            "description": "Conditions on users who own this team. Team ownership is separate from the workspace owner role.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "UserCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "retiredAt",
+            "description": "The time the team was retired. Use { null: true } for teams that are not retired; retirement is separate from archiving for deletion.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableDateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "issues",
+            "description": "Filters that the team's issues must satisfy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IssueCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "parent",
+            "description": "Conditions on the immediate parent team. Use { null: true } to find top-level teams.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableTeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "ancestors",
+            "description": "Conditions on the parent team and all teams above it in the hierarchy. The team itself is excluded.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "restrictedBy",
+            "description": "Filters that the private team forming this team's visibility boundary must satisfy. Only relevant for non-public teams.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableTeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "releasePipelines",
+            "description": "Conditions on release pipelines associated with the team. To combine tests, put each in a separate and entry: at one level, and takes precedence over or, then length, then every, then some or direct properties.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "ReleasePipelineCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "and",
+            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "TeamFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "or",
+            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "TeamFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "TeamCollectionFilter",
+        "description": "Filters a related collection of teams. Use some or every to test its members and length to test its size, for example length: { eq: 0 } for an empty collection. Direct property filters act as some only when no collection clause is supplied.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "and",
+            "description": "All of these collection conditions must match. Each can test a different member of the collection.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "TeamCollectionFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "or",
+            "description": "At least one of these collection conditions must match.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "TeamCollectionFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "some",
+            "description": "Filters that needs to be matched by some teams.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "every",
+            "description": "Filters that needs to be matched by all teams.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "length",
+            "description": "The number of related objects, before applying some or every. Use { eq: 0 } to find an empty collection.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NumberComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "parent",
+            "description": "Conditions on a team’s immediate parent. Use { null: true } to require a top-level team.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NullableTeamFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "ancestors",
+            "description": "Filters that the team's ancestors must satisfy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "ReleasePipelineCollectionFilter",
+        "description": "Filters pipelines related to a team. Use some or every to test pipeline properties, or length to test how many pipelines are associated. Combine separate tests as entries in and; at one level, and takes precedence over or, then length, then every, then some or direct properties.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Comparator for the identifier.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": "Comparator for the pipeline name.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "isProduction",
+            "description": "Comparator for the pipeline production flag.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "type",
+            "description": "Comparator for the pipeline type.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "ReleasePipelineTypeComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "teams",
+            "description": "Filters that the release pipeline's teams must satisfy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "and",
+            "description": "All of these collection conditions must match. Each can test a different member of the collection.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "ReleasePipelineCollectionFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "or",
+            "description": "At least one of these collection conditions must match.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "ReleasePipelineCollectionFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "some",
+            "description": "Filters that needs to be matched by some release pipelines.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "ReleasePipelineFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "every",
+            "description": "Filters that needs to be matched by all release pipelines.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "ReleasePipelineFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "length",
+            "description": "The number of pipelines associated with the team. Use { eq: 0 } for no pipelines. To combine this with other collection tests, place each test in a separate and entry.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "NumberComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "ReleasePipelineTypeComparator",
+        "description": "Comparator for release pipeline type.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "eq",
+            "description": "Matches the given value.",
+            "type": {
+              "kind": "ENUM",
+              "name": "ReleasePipelineType",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "neq",
+            "description": "Excludes the given value.",
+            "type": {
+              "kind": "ENUM",
+              "name": "ReleasePipelineType",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "in",
+            "description": "Matches any value in the list. An empty list matches nothing.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "ReleasePipelineType",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "nin",
+            "description": "Excludes every value in the list, and includes null. An empty list adds no restriction.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "ReleasePipelineType",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "null",
+            "description": "Set to true to match resources with no value, or false to require a value. For example, `{ null: true }` finds unset values; `{ eq: null }` is not a substitute.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "ReleasePipelineType",
+        "description": "How a pipeline creates and manages releases. Continuous pipelines create completed releases and reuse matching version and commit SHA pairs on repeated syncs. Scheduled pipelines accumulate issues into a started release that is explicitly completed.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "continuous",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "scheduled",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "ReleasePipelineFilter",
+        "description": "Filters release pipelines by name, production status, pipeline type, or teams. Supplied conditions must match together; use and and or to combine nested filters.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Comparator for the identifier.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": "Comparator for the pipeline name.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "isProduction",
+            "description": "Comparator for the pipeline production flag.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "type",
+            "description": "Comparator for the pipeline type.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "ReleasePipelineTypeComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "teams",
+            "description": "Filters that the release pipeline's teams must satisfy.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "TeamCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "and",
+            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "ReleasePipelineFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "or",
+            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "ReleasePipelineFilter",
+                  "ofType": null
+                }
+              }
             },
             "defaultValue": null
           }
@@ -20745,6 +20588,193 @@
                 "ofType": {
                   "kind": "INPUT_OBJECT",
                   "name": "ProjectUpdatesFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "UserFilter",
+        "description": "Filters users by identity, workspace role, active or invited state, or assigned issues. Supplied conditions must match together; use and and or to combine nested filters.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Filters by the resource's stable UUID. Use `eq` for one ID or `in` for a list of IDs.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "createdAt",
+            "description": "Filters by creation time. Use a fixed timestamp or a relative duration, such as `{ gte: \"-P7D\" }` for resources created in the last seven days.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "Filters by the last meaningful update time. Some background changes do not advance it. Use `gte` and `lt` together to select a time window.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "DateComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": "Comparator for the user's name.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "displayName",
+            "description": "Comparator for the user's display name.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "email",
+            "description": "Comparator for the user's email.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "StringComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "active",
+            "description": "Whether the user is active in the workspace. This is account membership state, not whether the user is currently online.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "assignedIssues",
+            "description": "Conditions on issues assigned to the user. Use some to find a user with a matching issue, or length to test the number of assigned issues.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IssueCollectionFilter",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "admin",
+            "description": "Whether the user has the workspace admin role. Workspace owners have a separate role; use owner to test for them.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "owner",
+            "description": "Whether the user has the workspace owner role. This does not test ownership of a team.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "invited",
+            "description": "Comparator for the user's invited status.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "isInvited",
+            "description": "Comparator for the user's invited status.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "app",
+            "description": "Whether the user represents an installed application rather than a person.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "isMe",
+            "description": "Use { eq: true } for the authenticated user or { eq: false } for other users. The value is a BooleanComparator, not a bare boolean.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "BooleanComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "and",
+            "description": "All of these nested filters must match, in addition to the other conditions on this filter.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "UserFilter",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "or",
+            "description": "At least one of these nested filters must match, in addition to the other conditions on this filter. An empty list is ignored.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "UserFilter",
                   "ofType": null
                 }
               }
@@ -121989,7 +122019,7 @@
         "enumValues": [
           {
             "name": "invalidOptions",
-            "description": "The project has no import and no sync, no team, a new team without an import, or not exactly one of an ID and a key.",
+            "description": "The project has invalid status mappings, no import and no sync, no team, a new team without an import, or not exactly one of an ID and a key.",
             "isDeprecated": false,
             "deprecationReason": null
           },
@@ -122361,6 +122391,153 @@
                 "name": "JiraSyncDirection",
                 "ofType": null
               }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "issueStatusMapping",
+            "description": "How to sync Jira and Linear issue statuses. Omit to keep the default matching behavior.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "JiraMigrationStatusMappingInput",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "projectStatusMapping",
+            "description": "How to sync Jira epic statuses and Linear project statuses. Omit to keep the default matching behavior.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "JiraMigrationStatusMappingInput",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "JiraMigrationStatusMappingInput",
+        "description": "Choose how to match statuses and optionally override individual matches in either direction. Linear issue status IDs require an existing team. For new teams, use workspace project status IDs. Each direction accepts up to 250 distinct sources.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "useGenerated",
+            "description": "Omit or pass null to use generated matches when enabled and available, otherwise legacy matching. Set false to force legacy matching for statuses without overrides. Set true to request generated matches explicitly. True requires generation to be available and cannot be combined with custom entries. Generation runs after linking and does not change the initial import.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "jiraToLinear",
+            "description": "Overrides from Jira to Linear. These also set the initial status of imported issues or epics. Statuses without an override use the normal import rules.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "JiraMigrationFromJiraInput",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "linearToJira",
+            "description": "Overrides from Linear to Jira. Omit for no overrides in this direction.",
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "JiraMigrationToJiraInput",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "JiraMigrationFromJiraInput",
+        "description": "The Linear status to use when a Jira status changes.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "jiraStatusName",
+            "description": "The exact Jira status name.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "linearStatusId",
+            "description": "The Linear status ID. Omit or pass null to use the default status matching during import and sync.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "JiraMigrationToJiraInput",
+        "description": "The Jira status to use when a Linear status changes.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "linearStatusId",
+            "description": "The Linear status ID.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "jiraStatusName",
+            "description": "The exact Jira status name. Omit or pass null to use the default status matching during sync.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
             },
             "defaultValue": null
           }
@@ -134421,7 +134598,18 @@
           {
             "name": "documentCreated",
             "description": "Triggered when a document is created",
-            "args": [],
+            "args": [
+              {
+                "name": "filter",
+                "description": "Optional filter for document subscription events.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "DocumentSubscriptionFilter",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
             "type": {
               "kind": "NON_NULL",
               "name": null,
@@ -134437,7 +134625,18 @@
           {
             "name": "documentUpdated",
             "description": "Triggered when a document is updated",
-            "args": [],
+            "args": [
+              {
+                "name": "filter",
+                "description": "Optional filter for document subscription events.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "DocumentSubscriptionFilter",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
             "type": {
               "kind": "NON_NULL",
               "name": null,
@@ -134453,7 +134652,18 @@
           {
             "name": "documentArchived",
             "description": "Triggered when a document is archived",
-            "args": [],
+            "args": [
+              {
+                "name": "filter",
+                "description": "Optional filter for document subscription events.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "DocumentSubscriptionFilter",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
             "type": {
               "kind": "NON_NULL",
               "name": null,
@@ -134469,7 +134679,18 @@
           {
             "name": "documentUnarchived",
             "description": "Triggered when a document is unarchived",
-            "args": [],
+            "args": [
+              {
+                "name": "filter",
+                "description": "Optional filter for document subscription events.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "DocumentSubscriptionFilter",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
             "type": {
               "kind": "NON_NULL",
               "name": null,
@@ -134485,7 +134706,18 @@
           {
             "name": "documentContentCreated",
             "description": "Triggered when a document content is created",
-            "args": [],
+            "args": [
+              {
+                "name": "filter",
+                "description": "Optional filter for document content subscription events.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "DocumentContentSubscriptionFilter",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
             "type": {
               "kind": "NON_NULL",
               "name": null,
@@ -134501,7 +134733,18 @@
           {
             "name": "documentContentUpdated",
             "description": "Triggered when a document content is updated",
-            "args": [],
+            "args": [
+              {
+                "name": "filter",
+                "description": "Optional filter for document content subscription events.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "DocumentContentSubscriptionFilter",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
             "type": {
               "kind": "NON_NULL",
               "name": null,
@@ -135124,6 +135367,78 @@
             "ofType": null
           }
         ],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "DocumentSubscriptionFilter",
+        "description": "Filters document events using the document's values in the event. All supplied conditions must match. IDs must be UUIDs.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Filter by document ID.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "DocumentContentSubscriptionFilter",
+        "description": "Filters document content events using the content's values in the event. All supplied conditions must match. IDs must be UUIDs. Exclusions with `neq` or `nin` do not match an unset relationship, such as content that does not belong to a document.",
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "id",
+            "description": "Filter by document content ID.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "documentId",
+            "description": "Filter by the ID of the document that the content belongs to.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "issueId",
+            "description": "Filter by the ID of the issue that the content belongs to.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "projectId",
+            "description": "Filter by the ID of the project that the content belongs to.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "IDComparator",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
         "enumValues": null,
         "possibleTypes": null
       },
