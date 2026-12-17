@@ -14601,6 +14601,13 @@ input IssueCollectionFilter {
   archivedAt: NullableDateComparator
 
   """
+  Whether the issue is in the trash. Issues that are not trashed, including
+  archived ones, match eq: false. Trashed issues are archived, so also set
+  includeArchived on the query to find them.
+  """
+  trashed: BooleanComparator
+
+  """
   Conditions on when the issue was automatically closed after inactivity. The value is cleared when its status changes.
   """
   autoClosedAt: NullableDateComparator
@@ -15232,6 +15239,13 @@ input IssueFilter {
   query; a filter alone does not include records excluded by the query’s archive setting.
   """
   archivedAt: NullableDateComparator
+
+  """
+  Whether the issue is in the trash. Issues that are not trashed, including
+  archived ones, match eq: false. Trashed issues are archived, so also set
+  includeArchived on the query to find them.
+  """
+  trashed: BooleanComparator
 
   """
   Conditions on when the issue was automatically closed after inactivity. The value is cleared when its status changes.
@@ -18178,6 +18192,9 @@ All supplied conditions must match. IDs must be UUIDs. Exclusions with `neq` or
 `nin` do not match an unset relationship, such as an unassigned issue.
 """
 input IssueSubscriptionFilter {
+  """Filter by issue ID."""
+  id: IDComparator
+
   """Filter by team ID."""
   teamId: IDComparator
 
@@ -25604,6 +25621,13 @@ input NullableIssueFilter {
   query; a filter alone does not include records excluded by the query’s archive setting.
   """
   archivedAt: NullableDateComparator
+
+  """
+  Whether the issue is in the trash. Issues that are not trashed, including
+  archived ones, match eq: false. Trashed issues are archived, so also set
+  includeArchived on the query to find them.
+  """
+  trashed: BooleanComparator
 
   """
   Conditions on when the issue was automatically closed after inactivity. The value is cleared when its status changes.
@@ -41802,15 +41826,6 @@ type Subscription {
   """Triggered when an user settings is updated"""
   userSettingsUpdated: UserSettings!
 
-  """Triggered when a favorite is created"""
-  favoriteCreated: Favorite!
-
-  """Triggered when a favorite is updated"""
-  favoriteUpdated: Favorite!
-
-  """Triggered when a favorite is deleted"""
-  favoriteDeleted: Favorite!
-
   """Triggered when a project update is created"""
   projectUpdateCreated: ProjectUpdate!
 
@@ -41822,6 +41837,15 @@ type Subscription {
 
   """Triggered when a project update is deleted"""
   projectUpdateDeleted: ProjectUpdate!
+
+  """Triggered when a draft is created"""
+  draftCreated: Draft!
+
+  """Triggered when a draft is updated"""
+  draftUpdated: Draft!
+
+  """Triggered when a draft is deleted"""
+  draftDeleted: Draft!
 
   """Triggered when a document content revision is created"""
   documentContentRevisionCreated: DocumentContentRevision!
@@ -41847,15 +41871,6 @@ type Subscription {
   """Triggered when a notification is deleted"""
   notificationDeleted: Notification!
 
-  """Triggered when a team membership is created"""
-  teamMembershipCreated: TeamMembership!
-
-  """Triggered when a team membership is updated"""
-  teamMembershipUpdated: TeamMembership!
-
-  """Triggered when a team membership is deleted"""
-  teamMembershipDeleted: TeamMembership!
-
   """Triggered when an issue label is created"""
   issueLabelCreated: IssueLabel!
 
@@ -41873,6 +41888,36 @@ type Subscription {
 
   """Triggered when a project label is deleted"""
   projectLabelDeleted: ProjectLabel!
+
+  """Triggered when a team membership is created"""
+  teamMembershipCreated: TeamMembership!
+
+  """Triggered when a team membership is updated"""
+  teamMembershipUpdated: TeamMembership!
+
+  """Triggered when a team membership is deleted"""
+  teamMembershipDeleted: TeamMembership!
+
+  """Triggered when a team is created"""
+  teamCreated: Team!
+
+  """Triggered when a team is updated"""
+  teamUpdated: Team!
+
+  """Triggered when a team is deleted"""
+  teamDeleted: Team!
+
+  """Triggered when a document content is created"""
+  documentContentCreated(
+    """Optional filter for document content subscription events."""
+    filter: DocumentContentSubscriptionFilter
+  ): DocumentContent!
+
+  """Triggered when a document content is updated"""
+  documentContentUpdated(
+    """Optional filter for document content subscription events."""
+    filter: DocumentContentSubscriptionFilter
+  ): DocumentContent!
 
   """Triggered when a roadmap is created"""
   roadmapCreated: Roadmap!
@@ -41925,35 +41970,26 @@ type Subscription {
     filter: DocumentSubscriptionFilter
   ): Document!
 
-  """Triggered when a document content is created"""
-  documentContentCreated(
-    """Optional filter for document content subscription events."""
-    filter: DocumentContentSubscriptionFilter
-  ): DocumentContent!
+  """Triggered when a favorite is created"""
+  favoriteCreated: Favorite!
 
-  """Triggered when a document content is updated"""
-  documentContentUpdated(
-    """Optional filter for document content subscription events."""
-    filter: DocumentContentSubscriptionFilter
-  ): DocumentContent!
+  """Triggered when a favorite is updated"""
+  favoriteUpdated: Favorite!
 
-  """Triggered when a team is created"""
-  teamCreated: Team!
+  """Triggered when a favorite is deleted"""
+  favoriteDeleted: Favorite!
 
-  """Triggered when a team is updated"""
-  teamUpdated: Team!
+  """Triggered when a project is created"""
+  projectCreated: Project!
 
-  """Triggered when a team is deleted"""
-  teamDeleted: Team!
+  """Triggered when a project is updated"""
+  projectUpdated: Project!
 
-  """Triggered when a draft is created"""
-  draftCreated: Draft!
+  """Triggered when a project is archived"""
+  projectArchived: Project!
 
-  """Triggered when a draft is updated"""
-  draftUpdated: Draft!
-
-  """Triggered when a draft is deleted"""
-  draftDeleted: Draft!
+  """Triggered when a project is unarchived"""
+  projectUnarchived: Project!
 
   """Triggered when a comment is created"""
   commentCreated: Comment!
@@ -41993,18 +42029,6 @@ type Subscription {
 
   """Triggered when an user is updated"""
   userUpdated: User!
-
-  """Triggered when a project is created"""
-  projectCreated: Project!
-
-  """Triggered when a project is updated"""
-  projectUpdated: Project!
-
-  """Triggered when a project is archived"""
-  projectArchived: Project!
-
-  """Triggered when a project is unarchived"""
-  projectUnarchived: Project!
 
   """Triggered when an agent session is created"""
   agentSessionCreated: AgentSession!
@@ -47155,14 +47179,14 @@ type ViewPreferencesValues {
 
   """
   The issue grouping. Values: sla, focus, assignee, delegate, workflowState,
-  workflowStateType, priority, project, projectMilestone, cycle, team,
+  workflowStateType, priority, estimate, project, projectMilestone, cycle, team,
   rootIssue, label, labelGroup, customer, release, releaseDay, activityDate, none.
   """
   issueGrouping: String
 
   """
   The issue sub-grouping. Values: sla, focus, assignee, delegate, workflowState,
-  workflowStateType, priority, project, projectMilestone, cycle, team,
+  workflowStateType, priority, estimate, project, projectMilestone, cycle, team,
   rootIssue, label, labelGroup, customer, release, releaseDay, activityDate, none.
   """
   issueSubGrouping: String
