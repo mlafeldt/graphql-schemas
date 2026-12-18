@@ -6601,6 +6601,15 @@ type Document implements Node {
   content: String
 
   """
+  The headings in the document's content, in document order, each with a link
+  that opens the document at that heading. Use these links to link to a section
+  of the document. A link keeps working when someone edits the heading in the
+  editor, but changing a heading's text through a Markdown content update gives
+  it a new link. Empty when the document has no headings.
+  """
+  headings: [DocumentHeading!]!
+
+  """
   The UUID of the document’s separate content record. Use this ID for
   document-content history or comments attached to the content, rather than the
   document’s own UUID. Null if no content record exists.
@@ -7192,6 +7201,24 @@ input DocumentFilter {
 }
 
 """
+A heading in a document, with a link that opens the document at that heading.
+"""
+type DocumentHeading {
+  """The heading's text."""
+  title: String!
+
+  """
+  The heading's level, from 1 for the largest heading to 6 for the smallest.
+  """
+  level: Int!
+
+  """
+  A link that opens the document at this heading. It is the same link that the heading's Copy link action gives.
+  """
+  url: String!
+}
+
+"""
 A notification related to a document, such as comments, mentions, content changes, or document lifecycle events.
 """
 type DocumentNotification implements Notification & Entity & Node {
@@ -7578,6 +7605,15 @@ type DocumentSearchResult implements Node {
   Metadata such as title and owner is returned separately on the document.
   """
   content: String
+
+  """
+  The headings in the document's content, in document order, each with a link
+  that opens the document at that heading. Use these links to link to a section
+  of the document. A link keeps working when someone edits the heading in the
+  editor, but changing a heading's text through a Markdown content update gives
+  it a new link. Empty when the document has no headings.
+  """
+  headings: [DocumentHeading!]!
 
   """
   The UUID of the document’s separate content record. Use this ID for
