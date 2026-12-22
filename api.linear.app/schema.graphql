@@ -830,9 +830,9 @@ input AgentSessionCreateOnComment {
 }
 
 """
-Starts your agent on an issue and creates a comment thread for the session.
-Supply the issue UUID or identifier, such as ENG-123. You can include labeled
-links to the agent’s work outside Linear.
+Starts your agent on an issue without creating a comment thread. Supply the
+issue UUID or identifier, such as ENG-123. You can include labeled links to the
+agent’s work outside Linear.
 """
 input AgentSessionCreateOnIssue {
   """
@@ -9982,11 +9982,11 @@ standard payload. Populated only by GitHub-related mutations.
 type GitHubIntegrationConnectDetails {
   """
   Full names ('owner/repo') of repositories whose existing GitHub Issues sync
-  mappings would become inaccessible if the new GitHub App installation replaces
-  the existing one. When non-empty the connect was halted; the client should
-  surface the impact and re-call the mutation with `confirmReplace: true` to
-  commit, or do nothing to leave the integration unchanged. Capped at a small
-  constant; longer lists are truncated.
+  mappings or linked pull requests would become inaccessible if the new GitHub
+  App installation replaces the existing one. When non-empty the connect was
+  halted; the client should surface the impact and re-call the mutation with
+  `confirmReplace: true` to commit, or do nothing to leave the integration
+  unchanged. Capped at a small constant; longer lists are truncated.
   """
   lostRepositoryNames: [String!]
 }
@@ -19940,8 +19940,8 @@ type Mutation {
   ): AgentSessionPayload!
 
   """
-  Starts an active session for your authenticated agent app and creates its
-  comment thread on the issue. The issue must be accessible and writable. Supply
+  Starts an active session for your authenticated agent app on the issue without
+  creating a comment thread. The issue must be accessible and writable. Supply
   its UUID or identifier, then use the returned session ID to publish progress
   and results with agentActivityCreate.
   """
@@ -21286,10 +21286,10 @@ type Mutation {
   """
   Connects a GitHub App installation to the workspace using its installation ID
   and OAuth grant. If replacing a connection would make repositories used by
-  GitHub Issues sync inaccessible, the call stops and returns
-  gitHub.lostRepositoryNames. Review that list, then repeat with confirmReplace
-  set to true to accept the change. GitHub Enterprise Cloud connections require
-  the corresponding workspace plan feature.
+  GitHub Issues sync or pull request linking inaccessible, the call stops and
+  returns gitHub.lostRepositoryNames. Review that list, then repeat with
+  confirmReplace set to true to accept the change. GitHub Enterprise Cloud
+  connections require the corresponding workspace plan feature.
   """
   integrationGithubConnect(
     """
