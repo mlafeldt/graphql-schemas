@@ -100352,7 +100352,7 @@
           },
           {
             "name": "initiativeUpdateUpdate",
-            "description": "Edits an update’s message or health. You must be the author or have permission to manage workspace entities. Editing the latest update while it is less than one hour old also refreshes its project snapshots.",
+            "description": "Edits an update’s message or health. You must be the author, the initiative owner, or have permission to manage workspace entities. Editing the latest update while it is less than one hour old also refreshes its project snapshots.",
             "args": [
               {
                 "name": "input",
@@ -105809,7 +105809,7 @@
           },
           {
             "name": "projectUpdateUpdate",
-            "description": "Edits an update’s message or health. You must be its author or have permission to manage workspace entities. Editing the latest update while it is less than one hour old also refreshes its progress snapshot.",
+            "description": "Edits an update’s message or health. You must be its author, a member of the project, or have permission to manage workspace entities. Editing the latest update while it is less than one hour old also refreshes its progress snapshot.",
             "args": [
               {
                 "name": "input",
@@ -113872,7 +113872,7 @@
         "inputFields": [
           {
             "name": "id",
-            "description": "The customer UUID to match. If no customer matches the supplied identifiers, this becomes the new customer’s UUID; omit to generate one.",
+            "description": "The customer UUID to match. If no customer matches the supplied identifiers, this becomes the new customer’s UUID and must be version 4; omit to generate one.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -118263,7 +118263,7 @@
       {
         "kind": "INPUT_OBJECT",
         "name": "InitiativeUpdateUpdateInput",
-        "description": "Changes to an initiative update. Omitted fields remain unchanged. Only the author or a user with workspace entity management permission can edit it.",
+        "description": "Changes to an initiative update. Omitted fields remain unchanged. Only the author, the initiative owner, or a user with workspace entity management permission can edit it.",
         "fields": null,
         "inputFields": [
           {
@@ -122557,7 +122557,7 @@
           },
           {
             "name": "issueStatusMapping",
-            "description": "How to sync Jira and Linear issue statuses. Omit to keep the default matching behavior.",
+            "description": "How to match Jira and Linear issue statuses. Omit to use generated matches for both the import and sync when enabled and available, otherwise legacy matching.",
             "type": {
               "kind": "INPUT_OBJECT",
               "name": "JiraMigrationStatusMappingInput",
@@ -122567,7 +122567,7 @@
           },
           {
             "name": "projectStatusMapping",
-            "description": "How to sync Jira epic statuses and Linear project statuses. Omit to keep the default matching behavior.",
+            "description": "How to match Jira epic statuses and Linear project statuses. Omit to use generated matches for both the import and sync when enabled and available, otherwise legacy matching.",
             "type": {
               "kind": "INPUT_OBJECT",
               "name": "JiraMigrationStatusMappingInput",
@@ -122588,7 +122588,7 @@
         "inputFields": [
           {
             "name": "useGenerated",
-            "description": "Omit or pass null to use generated matches when enabled and available, otherwise legacy matching. Set false to force legacy matching for statuses without overrides. Set true to request generated matches explicitly. True requires generation to be available and cannot be combined with custom entries. Generation runs after linking and does not change the initial import.",
+            "description": "Omit or pass null to use generated matches when enabled and available, otherwise legacy matching. Set false to force legacy matching for statuses without overrides. Set true to request generated matches explicitly. True requires generation to be available and cannot be combined with custom entries. With an import, matches are generated before statuses are assigned, and sync then uses the same matches. An import that creates a team creates its issue statuses instead of matching them. Without an import, matches are generated after linking.",
             "type": {
               "kind": "SCALAR",
               "name": "Boolean",
@@ -122598,7 +122598,7 @@
           },
           {
             "name": "jiraToLinear",
-            "description": "Overrides from Jira to Linear. These also set the initial status of imported issues or epics. Statuses without an override use the normal import rules.",
+            "description": "Overrides from Jira to Linear. These also set the initial status of imported issues or epics. A status without an override uses the Linear status with the same name, then its generated match, then the normal import rules.",
             "type": {
               "kind": "LIST",
               "name": null,
@@ -125749,7 +125749,7 @@
       {
         "kind": "INPUT_OBJECT",
         "name": "ProjectUpdateUpdateInput",
-        "description": "Changes to a published project update. Omitted fields keep their current values. Only the author or a user with permission to manage workspace entities can edit the update.",
+        "description": "Changes to a published project update. Omitted fields keep their current values. Only the author, a project member, or a user with permission to manage workspace entities can edit the update.",
         "fields": null,
         "inputFields": [
           {
